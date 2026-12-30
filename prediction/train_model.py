@@ -61,8 +61,9 @@ model = Pipeline([
         max_features=50000
     )),
     ("classifier", LogisticRegression(
-        max_iter=1000
-    ))
+    max_iter=1000,
+    class_weight="balanced"
+))
 ])
 
 
@@ -140,5 +141,6 @@ if prediction == 1:
     print("Prediction: FAKE JOB")
 else:
     print("Prediction: GENUINE JOB")
-    joblib.dump(model, "prediction/fake_job_model.pkl")
+
+joblib.dump(model, "prediction/fake_job_model.pkl")
 print("Model saved successfully!")

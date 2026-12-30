@@ -26,4 +26,10 @@ path(
 ),
 path("logout/", views.logout_view, name="logout"),
 path("analytics/",views.analytics, name="analytics"),
+path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+path(
+    "my-predictions/",
+    views.my_predictions,
+    name="my_predictions"
+),
 ]

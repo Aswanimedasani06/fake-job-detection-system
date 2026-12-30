@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Prediction History</title>
-
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -53,7 +53,6 @@
         }
     </style>
 </head>
-
 <body>
 
     <div class="navbar">
@@ -61,14 +60,13 @@
     </div>
 
     <div class="container">
-
         <h1>Prediction History</h1>
 
         {% if history %}
-
         <table>
             <tr>
                 <th>Job Title</th>
+                <th>Company</th>
                 <th>Result</th>
                 <th>Date</th>
             </tr>
@@ -76,23 +74,19 @@
             {% for item in history %}
             <tr>
                 <td>{{ item.job_title }}</td>
-                <td>{{ item.result }}</td>
+                <td>{{ item.company_name }}</td>
+                <td>{{ item.prediction }}</td>
                 <td>{{ item.created_at|date:"d M Y, h:i A" }}</td>
             </tr>
             {% endfor %}
-
         </table>
-
         {% else %}
-
         <p>No prediction history available.</p>
-
         {% endif %}
 
         <a href="/predict/" class="button">
             Analyze Another Job
         </a>
-
     </div>
 
 </body>

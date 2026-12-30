@@ -11,7 +11,7 @@
 
     <style>
 
-        * {
+
             box-sizing: border-box;
         }
 
@@ -210,12 +210,7 @@
             color: #dc2626;
         }
 
-        /* CONFIDENCE */
 
-        .confidence {
-            font-weight: bold;
-            color: #1f3c88;
-        }
 
         /* ACTIONS */
 
@@ -352,7 +347,7 @@
 <div class="navbar">
 
     <div class="logo">
-        🛡️ Fake Job Detection
+        Fake Job Detection›¡ï¸ Fake Job Detection
     </div>
 
     <div class="nav-links">
@@ -413,7 +408,7 @@
                 <input
                     type="text"
                     name="search"
-                    placeholder="🔍 Search job title..."
+                    placeholder="Fake Job Detection Search job title..."
                     value="{{ search_query }}"
                 >
 
@@ -463,7 +458,7 @@
 
         <!-- TABLE -->
 
-        {% if prediction_history %}
+        {% if predictions %}
 
 
         <div class="table-wrapper">
@@ -483,10 +478,6 @@
                         </th>
 
                         <th>
-                            Confidence
-                        </th>
-
-                        <th>
                             Date & Time
                         </th>
 
@@ -502,7 +493,7 @@
                 <tbody>
 
 
-                    {% for item in prediction_history %}
+                    {% for item in predictions %}
 
                     <tr>
 
@@ -518,28 +509,19 @@
 
                         <td>
 
-                            {% if "FAKE" in item.result %}
+                            {% if "FAKE" in item.prediction %}
 
                                 <span class="status fake">
-                                    ⚠ Potentially Fake
+                                    &#9888;  Potentially Fake
                                 </span>
 
                             {% else %}
 
                                 <span class="status genuine">
-                                    ✓ Genuine
+                                    &#10003; Genuine
                                 </span>
 
                             {% endif %}
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="confidence">
-                                {{ item.confidence|floatformat:2 }}%
-                            </span>
 
                         </td>
 
@@ -586,32 +568,32 @@
 
         <!-- PAGINATION -->
 
-        {% if prediction_history.has_other_pages %}
+        {% if predictions.has_other_pages %}
 
         <div class="pagination">
 
 
-            {% if prediction_history.has_previous %}
+            {% if predictions.has_previous %}
 
                 <a
-                    href="?page={{ prediction_history.previous_page_number }}&search={{ search_query|urlencode }}&result={{ result_filter|urlencode }}"
+                    href="?page={{ predictions.previous_page_number }}&search={{ search_query|urlencode }}&result={{ result_filter|urlencode }}"
                 >
-                    ←
+                    â†
                 </a>
 
             {% else %}
 
                 <span class="disabled">
-                    ←
+                    â†
                 </span>
 
             {% endif %}
 
 
 
-            {% for page_num in prediction_history.paginator.page_range %}
+            {% for page_num in predictions.paginator.page_range %}
 
-                {% if page_num == prediction_history.number %}
+                {% if page_num == predictions.number %}
 
                     <span class="current">
                         {{ page_num }}
@@ -631,18 +613,18 @@
 
 
 
-            {% if prediction_history.has_next %}
+            {% if predictions.has_next %}
 
                 <a
-                    href="?page={{ prediction_history.next_page_number }}&search={{ search_query|urlencode }}&result={{ result_filter|urlencode }}"
+                    href="?page={{ predictions.next_page_number }}&search={{ search_query|urlencode }}&result={{ result_filter|urlencode }}"
                 >
-                    →
+                    â†’
                 </a>
 
             {% else %}
 
                 <span class="disabled">
-                    →
+                    â†’
                 </span>
 
             {% endif %}

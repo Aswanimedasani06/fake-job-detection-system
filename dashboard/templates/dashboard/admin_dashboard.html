@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 36px;
+            margin: 10px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Fake Job Detection - Admin Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <h2>{{ total_predictions }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Fake Jobs</h3>
+            <h2>{{ fake_jobs }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Genuine Jobs</h3>
+            <h2>{{ genuine_jobs }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <h2>Recent Predictions</h2>
+
+        <table>
+
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Prediction</th>
+                <th>Date</th>
+            </tr>
+
+            {% for item in recent_predictions %}
+
+            <tr>
+                <td>{{ item.job_title }}</td>
+                <td>{{ item.company_name }}</td>
+                <td>{{ item.prediction }}</td>
+                <td>{{ item.created_at }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4">No predictions available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

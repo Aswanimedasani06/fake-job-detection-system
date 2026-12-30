@@ -18,346 +18,167 @@
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f4f7fb;
-            color: #1e293b;
+            color: #222;
         }
 
-        /* NAVBAR */
-
-        .navbar {
-            background: #1f3c88;
-            color: white;
-            padding: 18px 40px;
-
+        nav {
+            background: #1f2937;
+            padding: 16px 30px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: 25px;
         }
 
-        .logo {
-            font-size: 21px;
-            font-weight: bold;
-        }
-
-        .nav-links a {
+        nav a {
             color: white;
             text-decoration: none;
-            margin-left: 25px;
             font-weight: bold;
         }
 
-        .nav-links a:hover {
-            opacity: 0.8;
+        nav a:hover {
+            text-decoration: underline;
         }
-
-        /* CONTAINER */
 
         .container {
-            width: 92%;
-            max-width: 950px;
+            width: 90%;
+            max-width: 850px;
             margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
-        /* HEADER */
-
-        .page-header {
+        h1 {
             text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .page-header h1 {
-            color: #1f3c88;
             margin-bottom: 10px;
         }
 
-        .page-header p {
-            color: #64748b;
-        }
-
-        /* FORM CARD */
-
-        .form-card {
-            background: white;
-            padding: 35px;
-            border-radius: 16px;
-
-            box-shadow:
-                0 5px 20px rgba(0,0,0,0.08);
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
         }
 
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
             font-weight: bold;
-            color: #334155;
+            margin-bottom: 8px;
         }
 
         input,
         textarea {
             width: 100%;
-            padding: 13px 15px;
-
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
             font-family: Arial, sans-serif;
-            font-size: 14px;
-
-            outline: none;
         }
 
         textarea {
-            min-height: 120px;
+            min-height: 100px;
             resize: vertical;
         }
 
         input:focus,
         textarea:focus {
-            border-color: #1f3c88;
+            outline: none;
+            border-color: #2563eb;
         }
-
-        /* BUTTON */
 
         .analyze-button {
             width: 100%;
-            padding: 15px;
-
-            background: #1f3c88;
-            color: white;
-
+            padding: 14px;
             border: none;
-            border-radius: 8px;
-
-            font-size: 16px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
             font-weight: bold;
-
             cursor: pointer;
         }
 
         .analyze-button:hover {
-            background: #162d68;
+            background: #1d4ed8;
         }
 
-        /* RESULT */
-
-        .result-card {
-            margin-top: 30px;
-            padding: 30px;
-
-            background: white;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 5px 20px rgba(0,0,0,0.08);
-
+        .result {
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 10px;
+            background: #f0fdf4;
             text-align: center;
         }
 
-        .result-title {
-            color: #1f3c88;
-            margin-bottom: 20px;
+        .result h2 {
+            margin-top: 0;
         }
 
-        .result-status {
-            font-size: 25px;
+        .confidence {
+            font-size: 20px;
             font-weight: bold;
             margin: 15px 0;
         }
 
-        .genuine {
-            color: #15803d;
-        }
-
-        .fake {
-            color: #dc2626;
-        }
-
-        /* CONFIDENCE */
-
-        .confidence-text {
-            color: #475569;
+        .warning {
             margin-top: 20px;
+            font-size: 14px;
+            color: #555;
         }
 
-        .confidence-bar {
-            width: 100%;
-            height: 20px;
-
-            background: #e2e8f0;
-
-            border-radius: 20px;
-
-            overflow: hidden;
-
-            margin-top: 10px;
-        }
-
-        .confidence-fill {
-            height: 100%;
-
-            width: {{ confidence|default:"0" }}%;
-
-            background: #1f3c88;
-
-            border-radius: 20px;
-        }
-
-        .confidence-number {
-            font-size: 20px;
-            font-weight: bold;
-            color: #1f3c88;
-            margin-top: 10px;
-        }
-
-        /* BUTTON AGAIN */
-
-        .again-button {
+        .another-button {
             display: inline-block;
-
-            margin-top: 25px;
-
-            padding: 12px 22px;
-
-            background: #eef4ff;
-
-            color: #1f3c88;
-
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #374151;
+            color: white;
             text-decoration: none;
-
-            border-radius: 8px;
-
-            font-weight: bold;
+            border-radius: 7px;
         }
 
-        .again-button:hover {
-            background: #dce8ff;
-        }
-
-        /* INFORMATION */
-
-        .info-box {
-            margin-top: 25px;
-
-            padding: 18px;
-
-            background: #f8fafc;
-
-            border-left: 4px solid #1f3c88;
-
-            border-radius: 6px;
-
-            text-align: left;
-
-            color: #64748b;
-
-            line-height: 1.6;
-        }
-
-        /* FOOTER */
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            padding: 25px;
-
-            color: #64748b;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 700px) {
-
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-                padding: 18px;
-            }
-
-            .nav-links a {
-                margin: 0 8px;
-                font-size: 13px;
-            }
-
-            .form-card {
-                padding: 22px;
-            }
-
+        .another-button:hover {
+            background: #111827;
         }
 
     </style>
 
 </head>
 
-
 <body>
 
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/predict/">Predict</a>
+        <a href="/history/">History</a>
+    </nav>
 
-<!-- NAVBAR -->
+    <div class="container">
 
-<div class="navbar">
+        <h1>Fake Job Posting Detection</h1>
 
-    <div class="logo">
-        🛡️ Fake Job Detection
-    </div>
-
-    <div class="nav-links">
-
-        <a href="{% url 'home' %}">Home</a>
-
-        <a href="{% url 'dashboard' %}">Dashboard</a>
-
-        <a href="{% url 'predict' %}">Predict</a>
-
-        <a href="{% url 'history' %}">History</a>
-
-    </div>
-
-</div>
-
-
-<!-- MAIN -->
-
-<div class="container">
-
-
-    <!-- HEADER -->
-
-    <div class="page-header">
-
-        <h1>
-            Fake Job Posting Detection
-        </h1>
-
-        <p>
-            Enter the job posting details below to analyze
-            whether the job posting is potentially fake or genuine.
+        <p class="description">
+            Enter the job posting details below to analyze whether
+            the job posting is potentially fake or genuine.
         </p>
 
-    </div>
-
-
-    <!-- FORM -->
-
-    <div class="form-card">
+        <!-- ONE FORM ONLY -->
 
         <form method="POST">
 
             {% csrf_token %}
 
-
             <div class="form-group">
 
-                <label>
-                    Job Title
-                </label>
+                <label>Job Title</label>
 
                 <input
                     type="text"
-                    name="title"
+                    name="job_title"
                     placeholder="Enter job title..."
                     required
                 >
@@ -367,9 +188,7 @@
 
             <div class="form-group">
 
-                <label>
-                    Company Profile
-                </label>
+                <label>Company Profile</label>
 
                 <textarea
                     name="company"
@@ -381,41 +200,36 @@
 
             <div class="form-group">
 
-                <label>
-                    Job Description
-                </label>
+                <label>Job Description</label>
 
                 <textarea
-                    name="description"
+                    name="job_description"
                     placeholder="Enter the job description..."
                     required
                 ></textarea>
 
             </div>
+            <div class="form-group">
+
+    <label>Requirements</label>
+
+    <textarea
+        name="requirements"
+        placeholder="Enter job requirements..."
+        required
+    ></textarea>
+
+</div>
+
+
 
 
             <div class="form-group">
 
-                <label>
-                    Requirements
-                </label>
+                <label>Benefits</label>
 
                 <textarea
-                    name="requirements"
-                    placeholder="Enter job requirements..."
-                ></textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    Benefits
-                </label>
-
-                <textarea
-                    name="salary"
+                    name="benefits"
                     placeholder="Enter salary and benefits information..."
                 ></textarea>
 
@@ -432,110 +246,49 @@
 
         </form>
 
-    </div>
 
+        <!-- PREDICTION RESULT -->
 
-    <!-- RESULT -->
+        {% if prediction %}
 
-    {% if prediction %}
+        <div class="result">
 
-    <div class="result-card">
+            <h2>Prediction Result</h2>
 
-        <h2 class="result-title">
-            Prediction Result
-        </h2>
+            <h3>
+                {{ prediction }}
+            </h3>
 
+            <div class="confidence">
 
-        {% if "FAKE" in prediction %}
+                Model Confidence:
+                {{ confidence }}%
 
-            <div class="result-status fake">
-                ⚠️ POTENTIALLY FAKE JOB POSTING
             </div>
 
-            <p>
-                The machine learning model has flagged this
-                posting for further verification.
+            <p class="warning">
+
+                <strong>Important:</strong>
+                This prediction is generated by a machine learning model
+                based on the information provided. Always verify the company,
+                recruiter, salary, contact information, and job source
+                before applying.
+
             </p>
 
-        {% else %}
+            <a
+                href="/predict/"
+                class="another-button">
 
-            <div class="result-status genuine">
-                ✅ GENUINE JOB POSTING
-            </div>
+                🔄 Analyze Another Job
 
-            <p>
-                The machine learning model classified this
-                posting as genuine.
-            </p>
-
-        {% endif %}
-
-
-        {% if confidence %}
-
-        <p class="confidence-text">
-            Model Confidence
-        </p>
-
-
-        <div class="confidence-bar">
-
-            <div class="confidence-fill"></div>
-
-        </div>
-
-
-        <div class="confidence-number">
-
-            {{ confidence }}%
+            </a>
 
         </div>
 
         {% endif %}
 
-
-        <div class="info-box">
-
-            <strong>Important:</strong>
-
-            This prediction is generated by a machine learning
-            model based on the information provided. Always
-            verify the company, recruiter, salary, contact
-            information, and job source before applying.
-
-        </div>
-
-
-        <a
-            href="{% url 'predict' %}"
-            class="again-button">
-
-            🔄 Analyze Another Job
-
-        </a>
-
     </div>
-
-    {% endif %}
-
-
-</div>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <strong>
-        Fake Job Posting Detection System
-    </strong>
-
-    <br><br>
-
-    NLP • Machine Learning • Django • Cloud Deployment
-
-</footer>
-
 
 </body>
 

@@ -1,16 +1,16 @@
 {
-    "accuracy": 97.4,
-    "precision": 100.0,
-    "recall": 46.24,
-    "f1_score": 63.24,
+    "accuracy": 97.71,
+    "precision": 70.78,
+    "recall": 89.6,
+    "f1_score": 79.08,
     "confusion_matrix": [
         [
-            3403,
-            0
+            3339,
+            64
         ],
         [
-            93,
-            80
+            18,
+            155
         ]
     ]
 }

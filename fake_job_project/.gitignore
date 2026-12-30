@@ -6,3 +6,5 @@ env/
 .env
 staticfiles/
 *.log
+db.sqlite3
+*.zip

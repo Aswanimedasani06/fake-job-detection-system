@@ -222,7 +222,7 @@
         </h2>
 
 
-        {% if "FAKE" in prediction.result %}
+        {% if "FAKE" in prediction.prediction %}
 
             <div class="fake">
                 ⚠️ POTENTIALLY FAKE JOB POSTING
@@ -237,16 +237,14 @@
         {% endif %}
 
 
-        {% if prediction.confidence %}
+       {% if prediction.confidence %}
 
-        <div class="confidence">
+<div class="confidence">
+    Confidence:
+    {{ prediction.confidence }}%
+</div>
 
-            Confidence:
-            {{ prediction.confidence }}%
-
-        </div>
-
-        {% endif %}
+{% endif %}
 
 
         <div class="date">
@@ -289,9 +287,8 @@
 
             <div class="field-content">
 
-                {% if prediction.company_profile %}
-
-                    {{ prediction.company_profile }}
+                {% if prediction.company_name %}
+                    {{ prediction.company_name }}
 
                 {% else %}
 
